@@ -1,25 +1,19 @@
-import {useState} from 'react';
-
-export default function GameBoard({onSelectSquare, board}){
-    
-    // const [gameBoard, setGameBoard] = useState(initialGameBoard);
-   
-//    function handleSelectSquare(rowIndex, colIndex){
-//     setGameBoard((prevGameBoard)=>{
-//         const updatedBoard = [...prevGameBoard.map(innerArray => [...innerArray])];
-//         updatedBoard[rowIndex][colIndex] = activePlayerSymbol;
-//       return updatedBoard;
-//     });
-
-//     <GameBoard onSelectSquare={handleSelectSquare}/>
-//    }
-    return 
+export default function GameBoard({ onSelectSquare, board, isGameOver }) {
+  return (
     <ol id="game-board">
-        {board.map((row, rowIndex)=><li key={rowIndex}>
-        <ol>
-         {row.map((playerSymbol, colIndex) => <li key={colIndex}>
-            <button onClick={()=>onSelectSquare(rowIndex, colIndex)} disabled={playerSymbol !== null}>{playerSymbol}</button></li>)} 
-        </ol>
-        </li>)}
+      {board.map((row, rowIndex) => (
+        <li key={rowIndex}>
+          <ol>
+            {row.map((symbol, colIndex) => (
+              <li key={colIndex}>
+                <button aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}${symbol ? `: ${symbol}` : ''}`}
+                  onClick={() => onSelectSquare(rowIndex, colIndex)}
+                  disabled={isGameOver || symbol !== null}>{symbol}</button>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
     </ol>
+  );
 }

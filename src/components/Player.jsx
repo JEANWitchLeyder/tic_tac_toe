@@ -1,36 +1,31 @@
-import {useState} from 'react';
-export default function Player({initialName, symbol , isActive, onChangeName}){
-    const [isEditing, setIsEditing] = useState(false);
-    const [playerName, setPlayerName] = useState(initialName);    
-    
-    const handleEditClick = ()=>{
-        setIsEditing(isEditing => !isEditing);// get the lastest value (true)
-        setIsEditing(isEditing => !isEditing);// get the lastest value (false)
-        //this is a best practice in React
-        
-        if(isEditing){
-            onChangeName(symbol, playerName);
-        }
-         
-    }
+import { useState } from 'react';
 
-    function handleChange(event){
-      setPlayerName(event.target.value);
-    }
-    let editablePlayerName =  <span className="player-name">{playerName}</span>;
-    //let btnCaption = 'Edit';
-    if(isEditing){
-        playerName = <input type="text" required value={playerName} onChange={handleChange}/>
-        //btnCaption = 'save';
-    }
+export default function Player({ initialName, symbol, isActive, onChangeName }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [playerName, setPlayerName] = useState(initialName);
 
-    return (
-        <li classname = {isActive ? 'active' : undefined}>
-        <span className="player">
-         {playerName}
+  function handleEditClick() {
+    if (isEditing) {
+      const name = playerName.trim();
+      if (!name) return;
+      setPlayerName(name);
+      onChangeName(symbol, name);
+    }
+    setIsEditing(editing => !editing);
+  }
+
+  return (
+    <li className={isActive ? 'active' : undefined}>
+      <span className="player">
+        {isEditing ? (
+          <input type="text" required aria-label={`Player ${symbol} name`} value={playerName}
+            onChange={event => setPlayerName(event.target.value)} />
+        ) : (
+          <span className="player-name">{playerName}</span>
+        )}
         <span className="player-symbol">{symbol}</span>
-        </span>
-        <button onClick={()=>handleEditClick}>{isEditing ? 'Save' : 'Edit'}</button>
-      </li>
-    )
+      </span>
+      <button onClick={handleEditClick}>{isEditing ? 'Save' : 'Edit'}</button>
+    </li>
+  );
 }
