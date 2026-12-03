@@ -1,12 +1,17 @@
 import {useState} from 'react';
-export default function Player({name,initialName, symbol}){
+export default function Player({initialName, symbol , isActive, onChangeName}){
     const [isEditing, setIsEditing] = useState(false);
     const [playerName, setPlayerName] = useState(initialName);    
     
     const handleEditClick = ()=>{
         setIsEditing(isEditing => !isEditing);// get the lastest value (true)
         setIsEditing(isEditing => !isEditing);// get the lastest value (false)
-        //this is a best practice in React 
+        //this is a best practice in React
+        
+        if(isEditing){
+            onChangeName(symbol, playerName);
+        }
+         
     }
 
     function handleChange(event){
@@ -20,7 +25,7 @@ export default function Player({name,initialName, symbol}){
     }
 
     return (
-        <li>
+        <li classname = {isActive ? 'active' : undefined}>
         <span className="player">
          {playerName}
         <span className="player-symbol">{symbol}</span>
